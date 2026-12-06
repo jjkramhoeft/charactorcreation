@@ -1,6 +1,17 @@
-# Character Creation and Stats model for RPGs: Players, NPCs, Dialogue and Economy
+# Character Creation and Stats model for RPGs: Players, NPCs
 
 Dec 5, 2026 · @Jakob Kramhøft
+
+An early draft document for the design of characters in a computer role-playing game.
+
+Covers the player's character creation process and the game's non-player character generation.
+
+Explains how the different character concepts interact and how they drive
+
+* Gameplay
+* Visuals (Portraits, Coat of arms, Images of Properties and Cities)
+* Dialogue (tone and options/subjects)
+* Economy
 
 ## Purpose and design principles
 
@@ -15,8 +26,8 @@ Four principles carry the design:
 
 ## Unified stats model
 
-Every character, player or NPC, carries seven layers:
-attributes, professions, skills, facets, values, needs and state, plus an opinion map and an economic role.
+Every character, player or NPC, carries several layers:
+attributes, professions, skills, facets, values, race, gender, age, family, faith and faction, needs and state, plus an opinion map and an economic role.
 
 ## Concepts
 
@@ -26,13 +37,17 @@ A short introduction to each concept in the order the player chooses at game cre
 
 (the 2? humanoid races) (normal races 1cp, supernatural races 2cp)
 
-| Race | --- | Base opinion |
+| Concept | Surfaces as |
+| --- | --- |
+| Race | Base opinion |
 
 ### Gender
 
 (male, female) 1cp (also none and hermaphrodite for beasts and monsters)
 
-| Gender | --- | Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) |
+| Concept | Surfaces as |
+| --- | --- |
+| Gender | Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) |
 
 ### Age
 
@@ -40,7 +55,9 @@ Age at the start of the game. (teenager 1cp, young 1cp, adult 2cp, middle-aged 3
 
 ### Weight
 
-| Weight | Portraits, Speed | |
+| Concept | Surfaces as |
+| --- | --- |
+| Weight | Portraits, Speed |
 
 ### Height
 
@@ -74,14 +91,14 @@ Attributes (1–20, average human 7)
 | --- | --- | --- |
 | Might | Strength, force, physical presence | Melee damage, carry weight, intimidation lines |
 | Magic | Power, Mana regeneration | Magic damage, Number of available spells |
-| Agility | Speed, precision, coordination | Initiative, ranged accuracy, stealth |
-| Dexterity | making precise, controlled movements—especially with your hands and fingers | Tying a knot, playing a guitar, sketching, or using tweezers |
+| Agility | Speed, precision, coordination | Initiative, Climbing, stealth |
+| Dexterity | making precise, controlled movements—especially with your hands and fingers | Ranged accuracy, Tying a knot, playing a guitar, sketching, or using tweezers |
 | Endurance | Stamina, health, toughness | HP, work hours per day, resisting poison and fear |
 | Wits | Reasoning, memory, learning | Lore lines, puzzle and investigation options, skill gain rate |
 | Insight | Perception, reading people, intuition | Spotting lies and hidden items; passive inner-voice lines |
 | Presence | Charm, authority, force of personality | Base opinion, persuasion, prices |
-| Beauty | Looks, build, Posture | Base opinion, persuasion, prices |
-| Wisdom / Nature Bond | Animal handling, tracking | |
+| Beauty | Looks, build, Posture | Base opinion, persuasion, prices, flirting, seducing |
+| Wisdom / Nature Bond | Animal handling, tracking | Results of interaction with beasts and animals, Adds to hunting, farming and fishing skills |
 
 ### Wealth
 
@@ -109,9 +126,11 @@ Skills (0–10, depend on one or more attributes)
 | Intimidate | Might | Presence |
 | Bow | Dexterity | Might |
 | Thrown | Dexterity | Agility, Might |
+| Sleight | Dexterity | Agility |
+| Stealing | Dexterity | Insight, Agility |
 | Athletics | Agility | Might |
 | Stealth | Agility | Dexterity |
-| Sleight | Agility | Dexterity |
+| Riding | Agility | Wisdom |
 | Survival | Endurance | --- |
 | Labor | Endurance | Might |
 | Fortitude | Endurance | --- |
@@ -122,19 +141,20 @@ Skills (0–10, depend on one or more attributes)
 | Empathy | Insight | --- |
 | Medicine | Insight | Wisdom |
 | Persuade | Presence | Beauty |
-| Flirt | Beauty | Presence |
+| Begging | Presence | Insight |
 | Deceive | Presence | Beauty |
 | Trade | Presence | Beauty |
-| Riding | Agility | Wisdom |
-| Stealing | Dexterity | Insight, Agility |
-| Prostitute | Beauty | Presence |
-| Beggar | Presence | Insight |
+| Flirt | Beauty | Presence |
+| Prostitution | Beauty | Presence |
+| Cast Spell | Magic | Wits, Wisdom |
 
-Labor and Craft are the production skills: they set an NPC's output per hour (section on economy). Trade is opposed in every barter, so merchants need real values.
+Labor and Craft are the production skills: they set an NPC's output per hour.
 
 ### Facets
 
-Facets are how non-playable characters tend to act. Drives actions/skills and dialogue
+Facets are how characters tend to act. Drives actions/skills and dialogue
+
+The player chooses starting facets (to help drive dialogue), but the player's facets can change over time depending on gameplay and decisions.
 
 Facets (0–100, 50 neutral)
 
@@ -153,7 +173,9 @@ Facets (0–100, 50 neutral)
 
 ### Values
 
-Values are what non-playable characters believe. Drives actions/skills and dialogue
+Values are what characters believe. Drives actions/skills and dialogue
+
+The player chooses starting values (to help drive dialogue), but the player's values can change over time depending on gameplay and decisions.
 
 Values (−50 to +50)
 
@@ -172,9 +194,14 @@ Values (−50 to +50)
 
 An argument that aligns with a target's strong value gets a bonus; one that offends it gets a penalty and may cost opinion.
 
+### Faith
+
+A character's (religious) faith hinges upon one or more values
+
+
 ### Needs
 
-Needs (satisfaction 0–1, weight derived from facets and values)
+Needs (satisfaction 0–1, weight derived from facets, values and race)
 
 | Need | Satisfied by | Weight raised by |
 | --- | --- | --- |
@@ -187,17 +214,19 @@ Needs (satisfaction 0–1, weight derived from facets and values)
 | Purpose | Work in profession, learning, worship | Discipline, Curiosity, Faith or Knowledge value |
 | Procreation | Sex | Low Decency, Time, Young and middle age |
 
-### Derived State and relations
+### Calculated properties
 
-Calculated Attributes
+Calculated Attributes. Starting values are calculated and then the values are recalculated on demand
+
+(1–20, average human 7)
 
 | Attribute | Covers | Surfaces as |
 | --- | --- | --- |
 | Actual Wealth | All that can be sold or bought | Currency, real estate, servants, slaves, total possessions |
 | Perceived Wealth | Clothes | Base opinion, persuasion, authority |
 | Fame | Kills, Quest and Crimes | Base opinion, authority |
-| Age | Game progression | Base opinion, authority |
-| Health | Sickness, Curses, disabilities | Base opinion, Max HP |
+| Age | Age progress with game progression | Base opinion, authority |
+| Health | Sickness, Curses, disabilities | Base opinion, If below average it temporarily reduces max HP |
 
 #### State and relations
 
@@ -206,13 +235,9 @@ Calculated Attributes
 - **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and factions and a personal one.
 - **Economic role:** profession, wealth, inventory, production and consumption per day.
 
-### Beliefs
-
-Hinges upon one or more values
-
 ### Guilds
 
-Hinges upon one or more profession
+Hinges upon one or more professions
 
 ## Economy lessons
 
@@ -222,5 +247,5 @@ Rules for this design:
 
 - **Faucets** are NPC production: profession skill × hours worked × available inputs.
 - **Drains** are NPC consumption from needs (food, tools, rent, tithes) plus item wear.
-- **Prices** come from local stock vs. local demand first; Disposition and opposed Mercantile only shade the result inside a bounded band.
+- **Prices** come from local stock vs. local demand first.
 - **Player gold** has dedicated drains (training, upkeep, bribes, property) so wealth keeps meaning something late in the game.
