@@ -3,17 +3,17 @@
 
 All Bravais lattices belonging to the same crystal system share the exact same rotational, reflection, and inversion symmetries at every lattice point:
 
-| **Crystal System** | **Bravais Lattices (14)** | **Point Group (Holohedry)** | **Key Symmetry Elements at Each Lattice Point** |
-| :--- | :--- | :--- | :--- |
-| **Cubic** | $cP, cI, cF$ | $m\bar{3}m$ | **3** four-fold axes ($4$ along edges)<br>**4** three-fold axes ($\bar{3}$ along body diagonals)<br>**6** two-fold axes ($2$ along face diagonals)<br>**9** mirror planes ($m$)<br>**1** inversion center. |
-| **Tetragonal** | $tP, tI$ | $4/mmm$ | **1** four-fold axis ($4$)<br>**4** perpendicular two-fold axes ($2$)<br>**5** mirror planes ($m$)<br>**1** inversion center. |
-| **Orthorhombic** | $oP, oC, oI, oF$ | $mmm$ | **3** mutually perpendicular two-fold axes ($2$)<br>**3** perpendicular mirror planes ($m$)<br>**1** inversion center. |
-| **Monoclinic** | $mP, mC$ | $2/m$ | **1** two-fold rotation axis ($2$)<br>**1** mirror plane ($m$) perpendicular to it<br>**1** inversion center. |
-| **Triclinic** | $aP$ | $\bar{1}$ | **1** inversion center ($\bar{1}$)<br>no rotation axes or mirror planes. |
-| **Trigonal** *(Rhombohedral)* | $hR$ | $\bar{3}m$ | **1** three-fold rotoinversion axis ($\bar{3}$)<br>**3** perpendicular two-fold axes ($2$)<br>**3** mirror planes ($m$)<br>**1** inversion center. |
-| **Trigonal** *(Hexagonal)* | $hP$ | $6/mmm$ | **1** six-fold axis ($6$)<br>**6** perpendicular two-fold axes ($2$)<br>**7** mirror planes ($m$)<br>**1** inversion center. |
+| **Crystal System** | **Bravais Lattices (14)** | **Point Group (Holohedry)** | **Key Symmetry Elements at Each Lattice Point** | **Common Examples** |
+| :--- | :--- | :--- | :--- | :--- |
+| **Cubic** | $cP, cI, cF$ | $m\bar{3}m$ | **3** four-fold axes ($4$ along edges)<br>**4** three-fold axes ($\bar{3}$ along body diagonals)<br>**6** two-fold axes ($2$ along face diagonals)<br>**9** mirror planes ($m$)<br>**1** inversion center. | Table salt<br>Diamond<br>Copper |
+| **Tetragonal** | $tP, tI$ | $4/mmm$ | **1** four-fold axis ($4$)<br>**4** perpendicular two-fold axes ($2$)<br>**5** mirror planes ($m$)<br>**1** inversion center. | Tin<br>Zircon<br>Rutile (TiO2) |
+| **Orthorhombic** | $oP, oC, oI, oF$ | $mmm$ | **3** mutually perpendicular two-fold axes ($2$)<br>**3** perpendicular mirror planes ($m$)<br>**1** inversion center. | Topaz<br>Sulfur<br>Olivine |
+| **Monoclinic** | $mP, mC$ | $2/m$ | **1** two-fold rotation axis ($2$)<br>**1** mirror plane ($m$) perpendicular to it<br>**1** inversion center. | Gypsum<br>Sucrose<br>Orthoclase |
+| **Triclinic** | $aP$ | $\bar{1}$ | **1** inversion center ($\bar{1}$)<br>no rotation axes or mirror planes. | Turquoise<br>Plagioclase feldspar |
+| **Trigonal** *(Rhombohedral)* | $hR$ | $\bar{3}m$ | **1** three-fold rotoinversion axis ($\bar{3}$)<br>**3** perpendicular two-fold axes ($2$)<br>**3** mirror planes ($m$)<br>**1** inversion center. | Calcite<br>Ruby<br>Bismuth |
+| **Trigonal** *(Hexagonal)* | $hP$ | $6/mmm$ | **1** six-fold axis ($6$)<br>**6** perpendicular two-fold axes ($2$)<br>**7** mirror planes ($m$)<br>**1** inversion center. | Graphite<br>Quartz<br>Zinc |
 
-![alt text](Bravais-lattices.png "Title")
+![alt text](Bravais-lattices2.png "Title")
 
 ## Notes
 

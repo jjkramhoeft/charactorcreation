@@ -1,0 +1,218 @@
+# Character Creation and Stats model for RPGs: Players, NPCs, Dialogue and Economy
+
+Dec 5, 2026 · @Jakob Kramhøft
+
+## Purpose and design principles
+
+One stat model should describe the player and every NPC, and the same numbers should resolve combat, dialogue checks, quest availability and prices. This doc specifies a model for a deterministic C# core with an optional LLM voice layer and generative defusion model for portraits.
+
+Four principles carry the design:
+
+1. **One model, both sides.** Player and NPCs share every stat, so player-vs-NPC and NPC-vs-NPC checks use the same function.
+2. **Capability is not personality.** What a character *can* do (attributes, skills) is kept separate from how they act (facets), what they believe (values) and what they want right now (needs).
+3. **The core owns the numbers.** Checks, prices and quest gates are computed deterministically; an LLM may only phrase outcomes the core already decided.
+4. **No useless stats.** Every stat must surface somewhere the player can perceive: a dialogue line, a price, a quest, a behavior.
+
+## Unified stats model
+
+Every character, player or NPC, carries seven layers:
+attributes, professions, skills, facets, values, needs and state, plus an opinion map and an economic role.
+
+## Concepts
+
+A short introduction to each concept in the order the player chooses at game creation. The player starts with 10 creation points (cp)
+
+### Race
+
+(the 2? humanoid races) (normal races 1cp, super natural races 2cp)
+
+| Race | --- | Base opinion |
+
+### Gender
+
+(male, female) 1cp (also none and hermafrodite for beast and monsters)
+
+| Gender | --- | Base opinion, authority, Possessive Adjectives (his, her), Adjectives (he, she) |
+
+### Age
+
+Age at the start of the game. (teenager 1cp, young  1cp, adult 2cp, middleaged 3cp) For NPC's (infant, todler, child, teenager, young, adult, middleaged, senior, very old)
+
+### Weight
+
+| Weight | Portraits, Speed | |
+
+### Height
+
+### Family
+
+Family name
+
+### Reason to be adventuring
+
+Only for player characters
+
+### Faction
+
+### Hometown
+
+Region, City/Town/Vilage
+
+### Attributes
+
+Attributes are base charactor stats, they influence the success of skills and checks. Initially avarage values adjusted for race, gender, age, weight and height. 1cp for each positive increase
+
+Attributes (1–20, average human 7)
+
+| Attribute | Covers | Surfaces as |
+| --- | --- | --- |
+| Might | Strength, force, physical presence | Melee damage, carry weight, intimidation lines |
+| Magic | Power, Mana regenneration | Magic damage, Number of available spells |
+| Agility | Speed, precision, coordination | Initiative, ranged accuracy, stealth |
+| Dexterity | making precise, controlled movements—especially with your hands and fingers | Tying a knot, playing a guitar, sketching, or using tweezers |
+| Endurance | Stamina, health, toughness | HP, work hours per day, resisting poison and fear |
+| Wits | Reasoning, memory, learning | Lore lines, puzzle and investigation options, skill gain rate |
+| Insight | Perception, reading people, intuition | Spotting lies and hidden items; passive inner-voice lines |
+| Presence | Charm, authority, force of personality | Base opinion, persuasion, prices |
+| Beauty | Looks, build, Posture | Base opinion, persuasion, prices |
+| Wisdom / Nature Bond | Animal handling, tracking | |
+
+### Wealth
+
+### Professions
+
+A profession makes a set of skills available (later profession level ups can add more skils) and the ability to produce a ware or service. Can grant access to guilds and quests
+Available profession can be choosen for 1cp
+
+Guard, Fisherman, Farmer, Shepard, Miner, Merchant, Servant, Scribe, Ruler, Carpenter, Smith, Stonemanson ...
+
+### Skills
+
+Skills are the things a charactor can do (actions the player can choose) Skill has to be unlocked - via a profession or by being a sertain race or when leveling up
+Can be picked for 1cp
+
+Skills (0–10, depend on one or more attributes)
+
+| Skill | Main Attribute | Secondary Attributes |
+| --- | --- | --- |
+| Melee | Might | Agility, Dexterity |
+| Sheild Bash | Might | Agility |
+| Break Door | Might | |
+| Intimidat | Might | Presence |
+| Bow | Dexterity | Might |
+| Thrown | Dexterity | Agility, Might |
+| Athletics | Agility | Might |
+| Stealth | Agility | Dexterity |
+| Sleight | Agility | Dexterity |
+| Survival | Endurance | --- |
+| Labor | Endurance | Might |
+| Fortitude | Endurance | --- |
+| Lore | Wits | Wisdom |
+| Investigate | Wits | Wisdom |
+| Craft | Wits | Dexterity |
+| Perception | Insight | Magic |
+| Empathy | Insight | --- |
+| Medicine | Insight | Wisdom |
+| Persuade | Presence | Beauty |
+| Flirt | Beauty | Presence |
+| Deceive | Presence | Beauty |
+| Trade | Presence | Beauty |
+| Riding | Agility | Wisdom |
+| Stealing | Dexterity | Insight, Agility |
+| Prostitute | Beauty | Presence |
+| Begger | Presence | Insight |
+
+Labor and Craft are the production skills: they set an NPC's output per hour (section on economy). Trade is opposed in every barter, so merchants need real values.
+
+### Facets
+
+Facets are how non playable characters tend to act. Drives actions/skills and dialog
+
+Facets (0–100, 50 neutral)
+
+| Facet | Low end ↔ high end | Drives |
+| --- | --- | --- |
+| Boldness | Timid ↔ reckless | Resists Intimidate; willingness to take risky quests or fight |
+| Greed | Generous ↔ grasping | Price markup, bribe acceptance, reward size |
+| Honesty | Deceitful ↔ candid | Lies told to the player; resistance to Deceive |
+| Compassion | Cruel ↔ kind | Help offered unprompted; stress from harming others |
+| Sociability | Reclusive ↔ gregarious | Rumors shared, talk frequency, Belonging need weight |
+| Temper | Calm ↔ volatile | Opinion swing size, chance a failed check turns hostile |
+| Discipline | Lazy ↔ diligent | Work hours, production rate, reliability as quest partner |
+| Curiosity | Incurious ↔ inquisitive | Interest in Lore topics; Purpose need weight |
+| Decency | Promiscuous ↔ Chaste | Upholds monogamy and moral |
+| Seriousness | Prankster ↔ Stiff | Tone of speach, Stress |
+
+### Values
+
+Values are what non playable characters believe. Drives actions/skills and dialog
+
+Values (−50 to +50)
+
+| Value | Example belief at +50 | Used for |
+| --- | --- | --- |
+| Law | Rules must be obeyed | Reaction to crime, bonus to appeals to order |
+| Tradition | The old ways are right | Reaction to change, outsiders, new ideas |
+| Family | Kin come first | Quests about relatives; stress when kin are harmed |
+| Wealth | Money is the measure of worth | Bribe susceptibility; appeals to profit |
+| Faith | The gods are real and watching | Faith need; reaction to sacrilege |
+| Knowledge | Learning is sacred | Appeals to reason; reward in books or secrets |
+| Power | Strength earns the right to rule | Respect for high Might or rank |
+| Freedom | No one should be ruled | Reaction to authority, slavery, taxes |
+| Pleasures | Drunkenness and fornication from the heart's desire | Reaction to flirt, seduction and bribery |
+| Nature | Preservation of animals and nature at all costs | |
+
+An argument that aligns with a target's strong value gets a bonus; one that offends it gets a penalty and may cost opinion.
+
+### Needs
+
+Needs (satisfaction 0–1, weight derived from facets and values)
+
+| Need | Satisfied by | Weight raised by |
+| --- | --- | --- |
+| Drink | Drinking | Low Endurance, Temperature/Biome (Desserts, vulcano) |
+| Food | Eating daily | Endurance (appetite), fixed baseline |
+| Rest | Sleep, shelter | Low Endurance, Discipline |
+| Income | Wage or trade profit vs. expenses | Greed, Wealth value |
+| Safety | No threats nearby, guards, walls | Low Boldness |
+| Belonging | Talk, family, friends | Sociability, Family value |
+| Purpose | Work in profession, learning, worship | Discipline, Curiosity, Faith or Knowledge value |
+| Procreation | Sex | Low Decency, Time, Young and middle age |
+
+### Derived State and relations
+
+Calculated Attributes
+
+| Attribute | Covers | Surfaces as |
+| --- | --- | --- |
+| Actual Wealth | All that can be sold or bogth | Currency, real estae total posessions |
+| Persived Wealth | Cloths | Base opinion, persuasion, authority |
+| Fame | Kills, Quest and Crimes | Base opinion, authority |
+| Age | Game progression | Base opinion, authority |
+| Health | Sicness, Curses, disabillities | Base opinion, Max HP |
+
+#### State and relations
+
+- **Stress (0–100):** rises from unmet weighted needs and from acting against facets or values; above 70 imposes −1 on checks, above 90 triggers a break event.
+- **Mood (−1 to +1):** short-term, from recent events; shifts dialogue tone and small check modifiers.
+- **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and fractions and a personal one.
+- **Economic role:** profession, wealth, inventory, production and consumption per day.
+
+### Belives
+
+Hinges upon one or more value
+
+### Guilds
+
+Hinges upon one or more profession
+
+## Economy lessons
+
+A game economy stays healthy when every unit of value has a source (faucet) and a sink (drain), and NPC stats should be what drives both.
+
+Rules for this design:
+
+- **Faucets** are NPC production: profession skill × hours worked × available inputs.
+- **Drains** are NPC consumption from needs (food, tools, rent, tithes) plus item wear.
+- **Prices** come from local stock vs. local demand first; Disposition and opposed Mercantile only shade the result inside a bounded band.
+- **Player gold** has dedicated drains (training, upkeep, bribes, property) so wealth keeps meaning something late in the game.
