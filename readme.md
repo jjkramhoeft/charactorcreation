@@ -35,7 +35,7 @@ A short introduction to each concept in the order the player chooses at game cre
 
 ### Race
 
-the playable 28 humanoid races (human races 1cp, classic races 2cp, new races 3cp)
+The 28 playable humanoid races (human races 1cp, classic races 2cp, new races 3cp)
 
 | # | Race | Id | Group | Basis or origin | Home biomes |
 | --- | --- | --- | --- | --- | --- |
@@ -70,7 +70,7 @@ the playable 28 humanoid races (human races 1cp, classic races 2cp, new races 3c
 
 ### Gender
 
-male, female 1cp - if the players real life gender is known (from previous play throughs) picking the oppesite gender cost 2cp. (also none and hermaphrodite for beasts and monsters)
+male, female 1cp - if the player's real-life gender is known (from previous playthroughs) picking the opposite gender costs 2cp. (also none and hermaphrodite for beasts and monsters)
 
 Surfaces as Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) 
 
@@ -111,6 +111,13 @@ Only for player characters. Some of the reasons will unlock a side quest.
 | 15 | `runaway` | Undefined | Undefined | You were born into bondage, or sold into it so young that it makes no difference. You know your owner's name far better than your parents'. One night you ran, and you have been running since. Somewhere behind you is a bill of sale with your description on it, and people paid to return you. | |
 | 16 | `curse` | Defined | Defined - No impact | Something follows your bloodline: a sickness, bad luck or a thing that comes at night, and in your generation it has settled on you. The healers and priests at home have done what they can. Whoever can lift it lives somewhere else, and you would rather look for them than wait for it to take you. | |
 
+### Looks
+
+* favorite color (clothing). Pick from race - It costs 1cp to select a non race color
+* favorite fabric (clothing). Pick from race - It costs 1cp to select a non race fabric
+* skin color. Based on race
+* hair and eye color. Pick from race - It costs 1cp to select a non race color and it raises presence by one
+
 ### Hometown
 
 Region, City/Town/Village
@@ -121,7 +128,7 @@ Region, City/Town/Village
 * Color
 * Main Profession
 * Secondary Profession
-* Wealth (dependant on main profession)
+* Wealth (dependent on main profession)
 * Faction
 * Coat of Arms
 
@@ -144,11 +151,11 @@ Attributes (1–20, average human 7)
 | Insight | Perception, reading people, intuition | Spotting lies and hidden items; passive inner-voice lines |
 | Presence | Charm, authority, force of personality | Base opinion, persuasion, prices |
 | Beauty | Looks, build, Posture | Base opinion, persuasion, prices, flirting, seducing |
-| Wisdom / Nature Bond | Animal handling, tracking | Results of interaction with beasts and animals, Adds to hunting, farming and fishing skills |
+| Attunement | Bond with beasts, feel for land, weather and living things | Reactions of beasts and animals, following tracks, yields from hunting, farming, fishing and foraging |
 
 ### Wealth
 
-personal wealth at game start depent on family and the reason to be adventuring. Can be rased one level for 1cp.
+Personal wealth at game start depends on family and the reason to be adventuring. Can be raised one level for 1cp.
 
 ### Professions
 
@@ -176,23 +183,29 @@ Skills (0–10, depend on one or more attributes)
 | Stealing | Dexterity | Insight, Agility |
 | Athletics | Agility | Might |
 | Stealth | Agility | Dexterity |
-| Riding | Agility | Wisdom |
-| Survival | Endurance | --- |
+| Riding | Agility | Attunement |
+| Survival | Endurance | Attunement |
 | Labor | Endurance | Might |
 | Fortitude | Endurance | --- |
-| Lore | Wits | Wisdom |
-| Investigate | Wits | Wisdom |
+| Lore | Wits | Insight |
+| Investigate | Wits | Insight |
 | Craft | Wits | Dexterity |
 | Perception | Insight | Magic |
 | Empathy | Insight | --- |
-| Medicine | Insight | Wisdom |
+| Medicine | Insight | Attunement |
 | Persuade | Presence | Beauty |
 | Begging | Presence | Insight |
 | Deceive | Presence | Beauty |
 | Trade | Presence | Beauty |
 | Flirt | Beauty | Presence |
 | Prostitution | Beauty | Presence |
-| Cast Spell | Magic | Wits, Wisdom |
+| Animal Handling | Attunement | Presence |
+| Tracking | Attunement | Insight |
+| Hunting | Attunement | Dexterity, Agility |
+| Fishing | Attunement | Dexterity |
+| Farming | Attunement | Endurance |
+| Foraging | Attunement | Insight |
+| Cast Spell | Magic | Wits, Attunement |
 
 Labor and Craft are the production skills: they set an NPC's output per hour.
 
@@ -243,6 +256,10 @@ An argument that aligns with a target's strong value gets a bonus; one that offe
 ### Faith
 
 A character's (religious) faith hinges upon one or more values
+
+### Portrait
+
+Pick from 5 generated ones or upload
 
 ### Needs
 
