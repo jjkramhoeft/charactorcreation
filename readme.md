@@ -88,22 +88,6 @@ Surfaces in relation to Portraits, Speed
 
 Surfaces in relation to Portraits, Speed
 
-### Hometown
-
-Region, City/Town/Village
-
-### Family
-
-* Family name
-* Color
-* Main Profession
-* Secondary Profession
-* Wealth
-* Faction
-* Coat of Arms
-
-### Faction
-
 ### Reason to be adventuring
 
 Only for player characters. Some of the reasons will unlock a side quest.
@@ -127,6 +111,22 @@ Only for player characters. Some of the reasons will unlock a side quest.
 | 15 | `runaway` | Undefined | Undefined | You were born into bondage, or sold into it so young that it makes no difference. You know your owner's name far better than your parents'. One night you ran, and you have been running since. Somewhere behind you is a bill of sale with your description on it, and people paid to return you. | |
 | 16 | `curse` | Defined | Defined - No impact | Something follows your bloodline: a sickness, bad luck or a thing that comes at night, and in your generation it has settled on you. The healers and priests at home have done what they can. Whoever can lift it lives somewhere else, and you would rather look for them than wait for it to take you. | |
 
+### Hometown
+
+Region, City/Town/Village
+
+### Family
+
+* Family name
+* Color
+* Main Profession
+* Secondary Profession
+* Wealth (dependant on main profession)
+* Faction
+* Coat of Arms
+
+### Faction
+
 ### Attributes
 
 Attributes are base character stats, they influence the success of skills and checks. Initially average values adjusted for race, gender, age, weight and height. 1cp for each positive increase
@@ -148,7 +148,7 @@ Attributes (1–20, average human 7)
 
 ### Wealth
 
-personal wealth
+personal wealth at game start depent on family and the reason to be adventuring. Can be rased one level for 1cp.
 
 ### Professions
 
