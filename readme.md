@@ -44,19 +44,25 @@ Age at the start of the game. (teenager 1cp, young  1cp, adult 2cp, middleaged 3
 
 ### Height
 
+### Hometown
+
+Region, City/Town/Vilage
+
 ### Family
 
-Family name
+* Family name
+* Color
+* Main Profession
+* Secondary Profession
+* Wealth
+* Faction
+* Coat of Arms
+
+### Faction
 
 ### Reason to be adventuring
 
 Only for player characters
-
-### Faction
-
-### Hometown
-
-Region, City/Town/Vilage
 
 ### Attributes
 
@@ -78,6 +84,8 @@ Attributes (1–20, average human 7)
 | Wisdom / Nature Bond | Animal handling, tracking | |
 
 ### Wealth
+
+personal wealth
 
 ### Professions
 
@@ -185,7 +193,7 @@ Calculated Attributes
 
 | Attribute | Covers | Surfaces as |
 | --- | --- | --- |
-| Actual Wealth | All that can be sold or bogth | Currency, real estae total posessions |
+| Actual Wealth | All that can be sold or bogth | Currency, real estae, servants, slaves, total posessions |
 | Persived Wealth | Cloths | Base opinion, persuasion, authority |
 | Fame | Kills, Quest and Crimes | Base opinion, authority |
 | Age | Game progression | Base opinion, authority |
