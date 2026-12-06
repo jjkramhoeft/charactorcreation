@@ -35,31 +35,58 @@ A short introduction to each concept in the order the player chooses at game cre
 
 ### Race
 
-(the 2? humanoid races) (normal races 1cp, supernatural races 2cp)
+the playable 28 humanoid races (human races 1cp, classic races 2cp, new races 3cp)
 
-| Concept | Surfaces as |
-| --- | --- |
-| Race | Base opinion |
+| # | Race | Id | Group | Basis or origin | Home biomes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Northmen | `northmen` | Human | Scandinavian | Boreal forest, Temperate mixed forest |
+| 2 | Midlanders | `midlanders` | Human | European | Temperate grassland, Temperate broadleaf forest |
+| 3 | Saltroad folk | `saltroadFolk` | Human | African (brown) | Hot desert, Thorn scrub |
+| 4 | Sunlanders | `sunlanders` | Human | African (black) | Savanna, Tropical dry forest |
+| 5 | Grass riders | `grassRiders` | Human | Mongol | Cold steppe, Temperate grassland |
+| 6 | Rainkeepers | `rainkeepers` | Human | Indian | Tropical dry forest |
+| 7 | Canal folk | `canalFolk` | Human | Imperial Chinese | Temperate broadleaf forest, Temperate rain forest |
+| 8 | Elves | `elf` | Classic | First people | Temperate forests |
+| 9 | Dwarves | `dwarf` | Classic | First people | High land of the cold and temperate belts |
+| 10 | Halflings | `halfling` | Classic | Divergent evolution | Temperate grassland, Woodland & shrubland |
+| 11 | Gnomes | `gnome` | Classic | Divergent evolution | Temperate broadleaf forest |
+| 12 | Orcs | `orc` | Classic | Divergent evolution | Cold steppe |
+| 13 | Hoarkin | `hoarkin` | New | Divergent evolution | Ice & snow |
+| 14 | Hearthbloods | `hearthbloods` | New | Magical shaping | Tundra |
+| 15 | Widegaze | `widegaze` | New | Divergent evolution | Cold steppe, Temperate grassland |
+| 16 | Amberbloods | `amberbloods` | New | Magical shaping | Boreal forest, Temperate mixed forest |
+| 17 | Brinefolk | `brinefolk` | New | Convergent evolution | Cold desert |
+| 18 | Duskreaders | `duskreaders` | New | Divergent evolution | Hot desert |
+| 19 | Noonfolk | `noonfolk` | New | Artificial creation | Savanna, Thorn scrub |
+| 20 | Boughwalkers | `boughwalkers` | New | Divergent evolution | Tropical rain forest |
+| 21 | Shoalfolk | `shoalfolk` | New | Divergent evolution | Mangrove |
+| 22 | Swiftborn | `swiftborn` | New | Artificial creation | Woodland & shrubland |
+| 23 | Flinchless | `flinchless` | New | Artificial creation | Temperate grassland and farmland |
+| 24 | Lanternkin | `lanternkin` | New | Magical shaping | Wet forests, and towns everywhere |
+| 25 | Stillfaces | `stillfaces` | New | Convergent evolution | Temperate mixed forest |
+| 26 | Twofold | `twofold` | New | Divine shaping | Tropical dry forest |
+| 27 | Bitterbloods | `bitterbloods` | New | Artificial creation | Tropical rain forest, Mangrove |
+| 28 | Catfolk | `catfolk` | New | Divine shaping | Savanna |
 
 ### Gender
 
-(male, female) 1cp (also none and hermaphrodite for beasts and monsters)
+male, female 1cp - if the players real life gender is known (from previous play throughs) picking the oppesite gender cost 2cp. (also none and hermaphrodite for beasts and monsters)
 
-| Concept | Surfaces as |
-| --- | --- |
-| Gender | Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) |
+Surfaces as Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) 
 
 ### Age
 
 Age at the start of the game. (teenager 1cp, young 1cp, adult 2cp, middle-aged 3cp). For NPCs (infant, toddler, child, teenager, young, adult, middle-aged, senior, very old)
 
+For the Twofold race Age options are dependent on gender.
+
 ### Weight
 
-| Concept | Surfaces as |
-| --- | --- |
-| Weight | Portraits, Speed |
+Surfaces in relation to Portraits, Speed
 
 ### Height
+
+Surfaces in relation to Portraits, Speed
 
 ### Hometown
 
@@ -80,6 +107,14 @@ Region, City/Town/Village
 ### Reason to be adventuring
 
 Only for player characters
+
+| # | Id | Family | Estae | Description | Constraints |
+| - | -- | ------ | ----- | ----------- | ----------- |
+| 1 | amnesia | Undefined | Undefined | | |
+| 2 | orphan | Undefined | Undefined | | |
+| 3 | stolen | Undefined | Undefined | | |
+| 4 | famine | Defined | Defined - No impact | | |
+| 5 | tradition | Defined | Defined - No impact | Everey theird generation the first born are sent out to expore the world | |
 
 ### Attributes
 
@@ -198,7 +233,6 @@ An argument that aligns with a target's strong value gets a bonus; one that offe
 
 A character's (religious) faith hinges upon one or more values
 
-
 ### Needs
 
 Needs (satisfaction 0–1, weight derived from facets, values and race)
@@ -230,10 +264,10 @@ Calculated Attributes. Starting values are calculated and then the values are re
 
 #### State and relations
 
-- **Stress (0–100):** rises from unmet weighted needs and from acting against facets or values; above 70 imposes −1 on checks, above 90 triggers a break event.
-- **Mood (−1 to +1):** short-term, from recent events; shifts dialogue tone and small check modifiers.
-- **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and factions and a personal one.
-- **Economic role:** profession, wealth, inventory, production and consumption per day.
+* **Stress (0–100):** rises from unmet weighted needs and from acting against facets or values; above 70 imposes −1 on checks, above 90 triggers a break event.
+* **Mood (−1 to +1):** short-term, from recent events; shifts dialogue tone and small check modifiers.
+* **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and factions and a personal one.
+* **Economic role:** profession, wealth, inventory, production and consumption per day.
 
 ### Guilds
 
@@ -245,7 +279,7 @@ A game economy stays healthy when every unit of value has a source (faucet) and 
 
 Rules for this design:
 
-- **Faucets** are NPC production: profession skill × hours worked × available inputs.
-- **Drains** are NPC consumption from needs (food, tools, rent, tithes) plus item wear.
-- **Prices** come from local stock vs. local demand first.
-- **Player gold** has dedicated drains (training, upkeep, bribes, property) so wealth keeps meaning something late in the game.
+* **Faucets** are NPC production: profession skill × hours worked × available inputs.
+* **Drains** are NPC consumption from needs (food, tools, rent, tithes) plus item wear.
+* **Prices** come from local stock vs. local demand first.
+* **Player gold** has dedicated drains (training, upkeep, bribes, property) so wealth keeps meaning something late in the game.
