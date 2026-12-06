@@ -106,15 +106,26 @@ Region, City/Town/Village
 
 ### Reason to be adventuring
 
-Only for player characters
+Only for player characters. Some of the reasons will unlock a side quest.
 
-| # | Id | Family | Estae | Description | Constraints |
-| - | -- | ------ | ----- | ----------- | ----------- |
-| 1 | amnesia | Undefined | Undefined | | |
-| 2 | orphan | Undefined | Undefined | | |
-| 3 | stolen | Undefined | Undefined | | |
-| 4 | famine | Defined | Defined - No impact | | |
-| 5 | tradition | Defined | Defined - No impact | Everey theird generation the first born are sent out to expore the world | |
+| # | Id | Family | Estate | Description | Constraints |
+| - | -- | ------ | ------ | ----------- | ----------- |
+| 1 | `amnesia` | Undefined | Undefined | You woke at a roadside with a half-healed head wound, a stranger's coat and nothing before that morning. Even your name is a guess. Somewhere there may be a family searching for you, or one relieved that you are gone. | |
+| 2 | `orphan` | Undefined | Undefined | You never knew your parents. A temple, a guild house or the back streets of your hometown raised you, and when you came of age there was no longer a bed for you. Nobody is waiting for you and nothing holds you back, so the road is as good a home as any. | |
+| 3 | `stolen` | Undefined | Undefined | You were taken as a small child, by raiders, slavers or someone who simply wanted a child, and raised far from where you were born, perhaps among another race. You remember being carried away but not from where. Now you are free to go looking for the people you were taken from. | |
+| 4 | `famine` | Defined | Defined - No impact | The harvest failed for the third year running and the family could not feed every mouth through the winter. The ones strong enough to fend for themselves were sent away so the rest could live. Home is still there, and it expects you back with coin, or at least one mouth fewer until the fields recover. | |
+| 5 | `tradition` | Defined | Defined - No impact | Every third generation the firstborn of your family is sent out to explore the world, and may not return without a deed worth adding to the family chronicle. Your grandparent's journey is still told at the table. Now it is your turn, and the family is watching how you measure up. | |
+| 6 | `exile` | Defined | Defined - Barred | You were banished from your hometown for a crime, one you committed or one that was pinned on you. Your family still lives there and the estate still stands, but the guards have your description and you will be seized if you return. Only a pardon, or proof of who was really guilty, opens the gates again. | |
+| 7 | `debt` | Defined | Defined - Mortgaged | Your family borrowed against the estate and cannot pay. The lender has set a final date, and after it the house and land are theirs. Wages at home will never cover it, so you left to find the kind of money that only danger pays. | |
+| 8 | `landless` | Defined | Defined - No claim | By custom the estate goes whole to the eldest. As a younger child you were given a blessing, a small purse and the family name, and nothing else. You are welcome at the table as a guest, but whatever you are going to own in this life you will have to win yourself. | |
+| 9 | `razed` | Defined | Defined - Destroyed | You came home to smoke. The estate was burned and your family killed or scattered in a single night, and you only lived because you were away. There is nothing left to go back to, but there is someone who gave the order, and you intend to learn who. | |
+| 10 | `usurped` | Defined | Defined - Seized | A rival family took your estate, by forged deed, a bought judge or plain force, and yours now lives on the charity of relatives. The law has already ruled against you. You left to gather the coin, the allies or the evidence it will take to get it back. | |
+| 11 | `pilgrimage` | Defined | Defined - No impact | You made a vow before your god: in thanks for a prayer answered, or in penance for something you did. The vow sends you to holy places far from home, and you may not settle until it is fulfilled. Your family respects the oath, even if they would rather have you at the plough. | |
+| 12 | `journeyman` | Defined | Defined - No impact | Your apprenticeship is finished, and your guild does not make a master of anyone who has only worked in one town. You must travel for some years, work under foreign masters and bring back something you could not have learned at home. Until then the guild will not let you open a workshop of your own. | |
+| 13 | `betrothal` | Defined | Defined - No impact | Your family arranged a marriage that would have joined two estates, and you slipped away before the wedding. Two families now consider themselves insulted, yours not least. You can go home whenever you like, provided you are ready to marry a stranger or to face what your refusal has cost them. | |
+| 14 | `missingKin` | Defined | Defined - No impact | Someone close to you, a parent, sibling or spouse, left on an errand and never came back. The rest of the family has begun to speak of them as dead. You do not believe it, and you have their last letter, the name of a town and no intention of stopping until you know. | |
+| 15 | `runaway` | Undefined | Undefined | You were born into bondage, or sold into it so young that it makes no difference. You know your owner's name far better than your parents'. One night you ran, and you have been running since. Somewhere behind you is a bill of sale with your description on it, and people paid to return you. | |
+| 16 | `curse` | Defined | Defined - No impact | Something follows your bloodline: a sickness, bad luck or a thing that comes at night, and in your generation it has settled on you. The healers and priests at home have done what they can. Whoever can lift it lives somewhere else, and you would rather look for them than wait for it to take you. | |
 
 ### Attributes
 
