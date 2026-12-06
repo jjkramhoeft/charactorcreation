@@ -4,7 +4,7 @@ Dec 5, 2026 · @Jakob Kramhøft
 
 ## Purpose and design principles
 
-One stat model should describe the player and every NPC, and the same numbers should resolve combat, dialogue checks, quest availability and prices. This doc specifies a model for a deterministic C# core with an optional LLM voice layer and generative defusion model for portraits.
+One stat model should describe the player and every NPC, and the same numbers should resolve combat, dialogue checks, quest availability and prices. This doc specifies a model for a deterministic C# core with an optional LLM voice layer and generative diffusion model for portraits.
 
 Four principles carry the design:
 
@@ -20,23 +20,23 @@ attributes, professions, skills, facets, values, needs and state, plus an opinio
 
 ## Concepts
 
-A short introduction to each concept in the order the player chooses at game creation. The player starts with 10 creation points (cp)
+A short introduction to each concept in the order the player chooses at game creation. The player starts with 10 creation points (cp).
 
 ### Race
 
-(the 2? humanoid races) (normal races 1cp, super natural races 2cp)
+(the 2? humanoid races) (normal races 1cp, supernatural races 2cp)
 
 | Race | --- | Base opinion |
 
 ### Gender
 
-(male, female) 1cp (also none and hermafrodite for beast and monsters)
+(male, female) 1cp (also none and hermaphrodite for beasts and monsters)
 
-| Gender | --- | Base opinion, authority, Possessive Adjectives (his, her), Adjectives (he, she) |
+| Gender | --- | Base opinion, authority, Possessive Adjectives (his, her), Pronouns (he, she) |
 
 ### Age
 
-Age at the start of the game. (teenager 1cp, young  1cp, adult 2cp, middleaged 3cp) For NPC's (infant, todler, child, teenager, young, adult, middleaged, senior, very old)
+Age at the start of the game. (teenager 1cp, young 1cp, adult 2cp, middle-aged 3cp). For NPCs (infant, toddler, child, teenager, young, adult, middle-aged, senior, very old)
 
 ### Weight
 
@@ -46,7 +46,7 @@ Age at the start of the game. (teenager 1cp, young  1cp, adult 2cp, middleaged 3
 
 ### Hometown
 
-Region, City/Town/Vilage
+Region, City/Town/Village
 
 ### Family
 
@@ -66,14 +66,14 @@ Only for player characters
 
 ### Attributes
 
-Attributes are base charactor stats, they influence the success of skills and checks. Initially avarage values adjusted for race, gender, age, weight and height. 1cp for each positive increase
+Attributes are base character stats, they influence the success of skills and checks. Initially average values adjusted for race, gender, age, weight and height. 1cp for each positive increase
 
 Attributes (1–20, average human 7)
 
 | Attribute | Covers | Surfaces as |
 | --- | --- | --- |
 | Might | Strength, force, physical presence | Melee damage, carry weight, intimidation lines |
-| Magic | Power, Mana regenneration | Magic damage, Number of available spells |
+| Magic | Power, Mana regeneration | Magic damage, Number of available spells |
 | Agility | Speed, precision, coordination | Initiative, ranged accuracy, stealth |
 | Dexterity | making precise, controlled movements—especially with your hands and fingers | Tying a knot, playing a guitar, sketching, or using tweezers |
 | Endurance | Stamina, health, toughness | HP, work hours per day, resisting poison and fear |
@@ -89,14 +89,14 @@ personal wealth
 
 ### Professions
 
-A profession makes a set of skills available (later profession level ups can add more skils) and the ability to produce a ware or service. Can grant access to guilds and quests
-Available profession can be choosen for 1cp
+A profession makes a set of skills available (later profession level ups can add more skills) and the ability to produce a ware or service. Can grant access to guilds and quests
+Available professions can be chosen for 1cp
 
-Guard, Fisherman, Farmer, Shepard, Miner, Merchant, Servant, Scribe, Ruler, Carpenter, Smith, Stonemanson ...
+Guard, Fisherman, Farmer, Shepherd, Miner, Merchant, Servant, Scribe, Ruler, Carpenter, Smith, Stonemason ...
 
 ### Skills
 
-Skills are the things a charactor can do (actions the player can choose) Skill has to be unlocked - via a profession or by being a sertain race or when leveling up
+Skills are the things a character can do (actions the player can choose). Skills have to be unlocked - via a profession or by being a certain race or when leveling up
 Can be picked for 1cp
 
 Skills (0–10, depend on one or more attributes)
@@ -104,9 +104,9 @@ Skills (0–10, depend on one or more attributes)
 | Skill | Main Attribute | Secondary Attributes |
 | --- | --- | --- |
 | Melee | Might | Agility, Dexterity |
-| Sheild Bash | Might | Agility |
+| Shield Bash | Might | Agility |
 | Break Door | Might | |
-| Intimidat | Might | Presence |
+| Intimidate | Might | Presence |
 | Bow | Dexterity | Might |
 | Thrown | Dexterity | Agility, Might |
 | Athletics | Agility | Might |
@@ -128,13 +128,13 @@ Skills (0–10, depend on one or more attributes)
 | Riding | Agility | Wisdom |
 | Stealing | Dexterity | Insight, Agility |
 | Prostitute | Beauty | Presence |
-| Begger | Presence | Insight |
+| Beggar | Presence | Insight |
 
 Labor and Craft are the production skills: they set an NPC's output per hour (section on economy). Trade is opposed in every barter, so merchants need real values.
 
 ### Facets
 
-Facets are how non playable characters tend to act. Drives actions/skills and dialog
+Facets are how non-playable characters tend to act. Drives actions/skills and dialogue
 
 Facets (0–100, 50 neutral)
 
@@ -148,12 +148,12 @@ Facets (0–100, 50 neutral)
 | Temper | Calm ↔ volatile | Opinion swing size, chance a failed check turns hostile |
 | Discipline | Lazy ↔ diligent | Work hours, production rate, reliability as quest partner |
 | Curiosity | Incurious ↔ inquisitive | Interest in Lore topics; Purpose need weight |
-| Decency | Promiscuous ↔ Chaste | Upholds monogamy and moral |
-| Seriousness | Prankster ↔ Stiff | Tone of speach, Stress |
+| Decency | Promiscuous ↔ Chaste | Upholds monogamy and morals |
+| Seriousness | Prankster ↔ Stiff | Tone of speech, Stress |
 
 ### Values
 
-Values are what non playable characters believe. Drives actions/skills and dialog
+Values are what non-playable characters believe. Drives actions/skills and dialogue
 
 Values (−50 to +50)
 
@@ -178,7 +178,7 @@ Needs (satisfaction 0–1, weight derived from facets and values)
 
 | Need | Satisfied by | Weight raised by |
 | --- | --- | --- |
-| Drink | Drinking | Low Endurance, Temperature/Biome (Desserts, vulcano) |
+| Drink | Drinking | Low Endurance, Temperature/Biome (Deserts, volcanoes) |
 | Food | Eating daily | Endurance (appetite), fixed baseline |
 | Rest | Sleep, shelter | Low Endurance, Discipline |
 | Income | Wage or trade profit vs. expenses | Greed, Wealth value |
@@ -193,22 +193,22 @@ Calculated Attributes
 
 | Attribute | Covers | Surfaces as |
 | --- | --- | --- |
-| Actual Wealth | All that can be sold or bogth | Currency, real estae, servants, slaves, total posessions |
-| Persived Wealth | Cloths | Base opinion, persuasion, authority |
+| Actual Wealth | All that can be sold or bought | Currency, real estate, servants, slaves, total possessions |
+| Perceived Wealth | Clothes | Base opinion, persuasion, authority |
 | Fame | Kills, Quest and Crimes | Base opinion, authority |
 | Age | Game progression | Base opinion, authority |
-| Health | Sicness, Curses, disabillities | Base opinion, Max HP |
+| Health | Sickness, Curses, disabilities | Base opinion, Max HP |
 
 #### State and relations
 
 - **Stress (0–100):** rises from unmet weighted needs and from acting against facets or values; above 70 imposes −1 on checks, above 90 triggers a break event.
 - **Mood (−1 to +1):** short-term, from recent events; shifts dialogue tone and small check modifiers.
-- **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and fractions and a personal one.
+- **Opinion (−100 to +100 per pair):** a base from Presence and value alignment, plus a list of decaying memory modifiers ("you paid my debt: +20, half-life 60 days"). Both a general for races, biomes and factions and a personal one.
 - **Economic role:** profession, wealth, inventory, production and consumption per day.
 
-### Belives
+### Beliefs
 
-Hinges upon one or more value
+Hinges upon one or more values
 
 ### Guilds
 
